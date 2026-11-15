@@ -1232,6 +1232,15 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     public static native void onNativeDarkModeChanged(boolean enabled);
     public static native boolean nativeAllowRecreateActivity();
     public static native int nativeCheckSDLThreadCounter();
+    public static native int nativeGetFps();
+
+    public static int getFps() {
+        try {
+            return nativeGetFps();
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
     public static native void onNativeFileDialog(int requestCode, String[] filelist, int filter);
     public static native void onNativePinchStart(float span_x, float span_y, float focus_x, float focus_y);
     public static native void onNativePinchUpdate(float scale, float span_x, float span_y, float focus_x, float focus_y);
@@ -1628,10 +1637,10 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         InputDevice device = InputDevice.getDevice(deviceId);
 
         if ((event.getFlags() & KeyEvent.FLAG_FALLBACK) != 0) {
-            // If this is a fallback event -- e.g., the mouse is being turned into dpad navigational keys 
-            // just eat it, since that's almost never what we actually want to have happen. This will 
+            // If this is a fallback event -- e.g., the mouse is being turned into dpad navigational keys
+            // just eat it, since that's almost never what we actually want to have happen. This will
             // happen with Logitech mice on Amazon Fire TV devices and some Samsung devices.
-            return true; 
+            return true;
         }
 
         if (source == InputDevice.SOURCE_UNKNOWN) {

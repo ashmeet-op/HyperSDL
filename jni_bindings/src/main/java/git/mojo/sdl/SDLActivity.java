@@ -120,6 +120,15 @@ public class SDLActivity {
     public static native void onNativeDarkModeChanged(boolean enabled);
     public static native boolean nativeAllowRecreateActivity();
     public static native int nativeCheckSDLThreadCounter();
+    public static native int nativeGetFps();
+
+    public static int getFps() {
+        try {
+            return nativeGetFps();
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
     public static native void onNativeFileDialog(int requestCode, String[] filelist, int filter);
     public static native void onNativePinchStart(float span_x, float span_y, float focus_x, float focus_y);
     public static native void onNativePinchUpdate(float scale, float span_x, float span_y, float focus_x, float focus_y);

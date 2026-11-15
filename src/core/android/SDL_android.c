@@ -352,6 +352,9 @@ JNIEXPORT jboolean JNICALL SDL_JAVA_INTERFACE(nativeAllowRecreateActivity)(
 JNIEXPORT int JNICALL SDL_JAVA_INTERFACE(nativeCheckSDLThreadCounter)(
     JNIEnv *env, jclass jcls);
 
+JNIEXPORT jint JNICALL SDL_JAVA_INTERFACE(nativeGetFps)(
+    JNIEnv *env, jclass cls);
+
 #ifndef SDL_DIALOG_DISABLED
 JNIEXPORT void JNICALL SDL_JAVA_INTERFACE(onNativeFileDialog)(
     JNIEnv *env, jclass jcls,
@@ -381,6 +384,7 @@ static JNINativeMethod SDLActivity_tab[] = {
     { "nativePermissionResult", "(IZ)V", SDL_JAVA_INTERFACE(nativePermissionResult) },
     { "nativeAllowRecreateActivity", "()Z", SDL_JAVA_INTERFACE(nativeAllowRecreateActivity) },
     { "nativeCheckSDLThreadCounter", "()I", SDL_JAVA_INTERFACE(nativeCheckSDLThreadCounter) },
+    { "nativeGetFps", "()I", SDL_JAVA_INTERFACE(nativeGetFps) },
 #ifndef SDL_DIALOG_DISABLED
     { "onNativeFileDialog", "(I[Ljava/lang/String;I)V", SDL_JAVA_INTERFACE(onNativeFileDialog) },
 #endif // !SDL_DIALOG_DISABLED
@@ -896,6 +900,14 @@ JNIEXPORT int JNICALL SDL_JAVA_INTERFACE(nativeCheckSDLThreadCounter)(
     int tmp = run_count;
     run_count += 1;
     return tmp;
+}
+
+extern int nativeGetFps(void);
+
+JNIEXPORT jint JNICALL SDL_JAVA_INTERFACE(nativeGetFps)(
+    JNIEnv *env, jclass cls)
+{
+    return nativeGetFps();
 }
 
 
