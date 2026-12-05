@@ -109,7 +109,6 @@ public class SDLControllerManager
     static void detectDevices() {
         if(!mControllerEnabled){
             mControllerEnabled = true;
-            if(mEnabledCallback != null) mEnabledCallback.run();
         }
         mJoystickHandler.detectDevices();
     }
@@ -163,6 +162,20 @@ public class SDLControllerManager
         if (mHapticHandler != null) {
             mHapticHandler.stop(device_id);
         }
+    }
+
+    /**
+     * This method is called by SDL using JNI.
+     * Crappy workaround
+     */
+    static void joystickOpen() {
+        // Let me explain what's going on here
+        // Some applications initialize SDL controller subsystem despite not using joysticks at all
+        // In our case this still initializes SDL gamepad handler on the launcher side and disables the emulated gamepad input
+        // ... which, of course, breaks controller input completely
+        // This should be solved by the app developer, but they're focused only on one specific launcher with incompetent devs
+        // Still I hope they resolve this because initializing subsystems without using them is not cool.
+        if(mEnabledCallback != null) mEnabledCallback.run();
     }
 
     // Check if a given device is considered a possible SDL joystick
